@@ -1,0 +1,35 @@
+LAB4
+
+Wymagany Python 3.13 (instalator z python.org, z launcherem py).
+Rozpakuj caly folder LAB4. Uruchom uruchom.bat.
+Pierwsze uruchomienie wymaga Internetu, instaluje pakiety, tworzy osobne
+srodowisko .venv i baze SQLite dla tego laboratorium.
+
+Strona: http://127.0.0.1:8004/
+Zatrzymanie serwera: Ctrl+C w oknie konsoli.
+
+Panel administracyjny:
+Otworz PowerShell w folderze LAB4 i wykonaj:
+cd mini-shop
+..\.venv\Scripts\python.exe manage.py createsuperuser
+Nastepnie uruchom sklep ponownie i otworz /dashboard/.
+Haslo ustawiasz samodzielnie. W paczce nie ma kont ani hasel z serwera.
+
+Uruchomienie reczne w PowerShell (z folderu LAB4):
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+cd mini-shop
+..\.venv\Scripts\python.exe manage.py check
+..\.venv\Scripts\python.exe manage.py migrate --noinput
+..\.venv\Scripts\python.exe manage.py oscar_populate_countries
+..\.venv\Scripts\python.exe manage.py seed_lab
+..\.venv\Scripts\python.exe manage.py seed_lab3
+..\.venv\Scripts\python.exe manage.py seed_lab4
+..\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8004
+
+Testy:
+..\.venv\Scripts\python.exe manage.py test labdata -v 2
+
+LAB4 zawiera LAB3 oraz komunikat darmowej dostawy od 250 zl.
+Produkt testowy kosztuje 50 zl. Dodaj 3, 4, 5 lub 6 sztuk, aby sprawdzic
+koszyk 150, 200, 250 lub 300 zl. Komunikat aktualizuje sie po zmianie ilosci.
