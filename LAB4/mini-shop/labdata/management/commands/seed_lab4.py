@@ -12,16 +12,23 @@ class Command(BaseCommand):
         Product = get_model("catalogue", "Product")
         Partner = get_model("partner", "Partner")
         StockRecord = get_model("partner", "StockRecord")
-        source = Product.objects.get(upc="LAB1-TB-BASE")
+        ProductClass = get_model("catalogue", "ProductClass")
+        product_class, _ = ProductClass.objects.get_or_create(
+            name="Klawiatura", defaults={"requires_shipping": True, "track_stock": True}
+        )
         partner = Partner.objects.get(name="TechShop")
         product, _ = Product.objects.get_or_create(
             upc="LAB4-50",
-            defaults={"title": "Produkt testowy LAB4 - 50 zl",
-                      "product_class": source.product_class},
+            defaults={"title": "Klawiatura USB",
+                      "product_class": product_class},
         )
+        product.title = "Klawiatura USB"
+        product.product_class = product_class
+        product.description = "Przewodowa klawiatura USB do komputera."
+        product.save()
         StockRecord.objects.get_or_create(
             product=product, partner=partner, partner_sku="LAB4-50",
             defaults={"price_currency": "PLN", "price": Decimal("50.00"),
                       "num_in_stock": 100},
         )
-        self.stdout.write(self.style.SUCCESS("Produkt testowy LAB4 gotowy."))
+        self.stdout.write(self.style.SUCCESS("Klawiatura USB gotowa - cena 50 zl."))
