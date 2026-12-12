@@ -1,0 +1,33 @@
+LAB3
+
+Wymagany Python 3.13 (instalator z python.org, z launcherem py).
+Rozpakuj caly folder LAB3. Uruchom uruchom.bat.
+Pierwsze uruchomienie wymaga Internetu, instaluje pakiety, tworzy osobne
+srodowisko .venv i baze SQLite dla tego laboratorium.
+
+Strona: http://127.0.0.1:8003/
+Zatrzymanie serwera: Ctrl+C w oknie konsoli.
+
+Panel administracyjny:
+Otworz PowerShell w folderze LAB3 i wykonaj:
+cd mini-shop
+..\.venv\Scripts\python.exe manage.py createsuperuser
+Nastepnie uruchom sklep ponownie i otworz /dashboard/.
+Haslo ustawiasz samodzielnie. W paczce nie ma kont ani hasel z serwera.
+
+Uruchomienie reczne w PowerShell (z folderu LAB3):
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+cd mini-shop
+..\.venv\Scripts\python.exe manage.py check
+..\.venv\Scripts\python.exe manage.py migrate --noinput
+..\.venv\Scripts\python.exe manage.py oscar_populate_countries
+..\.venv\Scripts\python.exe manage.py seed_lab
+..\.venv\Scripts\python.exe manage.py seed_lab3
+..\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8003
+
+Testy:
+..\.venv\Scripts\python.exe manage.py test labdata -v 2
+
+LAB3 zawiera LAB1 oraz atrybuty produktow i wlasny szablon szczegolow.
+Dane atrybutow tworzy dodatkowo seed_lab3.
