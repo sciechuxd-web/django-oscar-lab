@@ -4,8 +4,8 @@ set -euo pipefail
 LAB="${1:-}"
 case "$LAB" in
   LAB0) PROJECT="mojeZadania"; MODULE="mojProjekt.settings" ;;
-  LAB1|LAB3|LAB4) PROJECT="mini-shop"; MODULE="mini_shop.settings" ;;
-  *) echo "Uzycie: bash przelacz.sh LAB0|LAB1|LAB3|LAB4"; exit 1 ;;
+  LAB1|LAB3|LAB4|LAB5) PROJECT="mini-shop"; MODULE="mini_shop.settings" ;;
+  *) echo "Uzycie: bash przelacz.sh LAB0|LAB1|LAB3|LAB4|LAB5"; exit 1 ;;
 esac
 
 REPO="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
@@ -24,12 +24,15 @@ if [[ "$LAB" != LAB0 ]]; then
   if [[ "$FRESH" == 1 ]]; then
     "$PYTHON" manage.py oscar_populate_countries
     "$PYTHON" manage.py seed_lab
-    if [[ "$LAB" == LAB3 || "$LAB" == LAB4 ]]; then
+    if [[ "$LAB" == LAB3 || "$LAB" == LAB4 || "$LAB" == LAB5 ]]; then
       "$PYTHON" manage.py seed_lab3
     fi
   fi
-  if [[ "$LAB" == LAB4 ]]; then
+  if [[ "$LAB" == LAB4 || "$LAB" == LAB5 ]]; then
     "$PYTHON" manage.py seed_lab4
+  fi
+  if [[ "$LAB" == LAB5 ]]; then
+    "$PYTHON" manage.py seed_lab5
   fi
   "$PYTHON" manage.py collectstatic --noinput
 fi

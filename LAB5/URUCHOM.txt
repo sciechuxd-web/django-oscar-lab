@@ -1,0 +1,35 @@
+LAB5 - Program lojalnosciowy
+
+Wymagany Python 3.13. Rozpakuj caly folder LAB5 i uruchom uruchom.bat.
+Pierwsze uruchomienie wymaga Internetu. Skrypt tworzy lokalne srodowisko .venv,
+instaluje requirements.txt, wykonuje migracje i dodaje przykladowe produkty.
+
+Sklep lokalny: http://127.0.0.1:8005/
+Punkty: http://127.0.0.1:8005/loyalty/
+
+Zarejestruj konto klienta przez Login or register. Saldo wymaga zalogowania.
+Za kazde pelne 5 zl wartosci zamowienia otrzymasz 1 punkt.
+Dodaj 1 sztuke Klawiatury mechanicznej USB za 125 zl i przejdz checkout.
+Po zlozeniu zamowienia na stronie /loyalty/ powinno byc +25 pkt.
+Ponowne odebranie sygnalu tego samego zamowienia nie dolicza punktow drugi raz.
+Nowe konto ma 0 pkt. Zamowienie goscia nie otrzymuje punktow.
+
+Konto administratora (PowerShell w LAB5):
+cd mini-shop
+..\.venv\Scripts\python.exe manage.py createsuperuser
+Panel sklepu: /dashboard/; rejestr punktow w Django Admin: /admin/.
+
+Testy (z folderu mini-shop):
+..\.venv\Scripts\python.exe manage.py test loyalty labdata -v 2
+
+Migracje sa dolaczone. Nie trzeba ponownie wykonywac makemigrations.
+Django Oscar 4.0 udostepnia order_placed zamiast post_order z instrukcji.
+Oryginalny przelicznik 10 zl jest sprawdzony testem override_settings;
+koncowy przelicznik 5 zl jest w mini_shop/settings.py: LOYALTY_POINT_VALUE.
+
+PythonAnywhere (istniejace repozytorium i srodowisko z poprzednich labow):
+cd ~/django-oscar-lab
+git pull --ff-only
+bash przelacz.sh LAB5
+Poczekaj na komunikat Wybrano LAB5, potem Web -> Reload.
+Dla LAB5 tworzona jest osobna baza. Zarejestruj w nim nowe konto klienta.
